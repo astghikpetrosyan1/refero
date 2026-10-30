@@ -7,6 +7,8 @@ import { connect } from 'react-redux';
 import { Questionnaire, QuestionnaireItem } from '../../../types/fhir';
 
 import designsystemtypography from '@helsenorge/designsystem-react/scss/typography.module.scss';
+import { MainImage } from '@helsenorge/form/components/form/main-image';
+import { shouldRenderMainImage } from '@helsenorge/form/utility/utils';
 
 import itemControlConstants from '../../../constants/itemcontrol';
 import { getItemControlExtensionValue, getMarkdownExtensionValue } from '../../../util/extension';
@@ -61,7 +63,12 @@ const Display: React.SFC<Props> = ({ id, enable, pdf, item, questionnaire, onRen
     return <div>{value}</div>;
   }
 
-  return <div className={`page_refero__component page_refero__component_display ${highlightClass}`}>{value}</div>;
+  return (
+    <div className={`page_refero__component page_refero__component_display ${highlightClass}`}>
+      {shouldRenderMainImage(item?.extension) && <MainImage extension={item?.extension} />}
+      {value}
+    </div>
+  );
 };
 
 const connectedComponent = connect(mapStateToProps, mapDispatchToProps, mergeProps)(Display);
