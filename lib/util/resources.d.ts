@@ -44,6 +44,8 @@ export interface Resources {
     deleteAttachmentText?: string;
     autoSuggestLoadError?: string;
     autosuggestNoSuggestions?: string;
+    searchableDropdownSearchPlaceholder?: string;
+    searchableDropdownClearSearch?: string;
     stringOverMaxLengthError?: string;
     maxLengthText?: string;
     chooseFilesText?: string;

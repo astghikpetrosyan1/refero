@@ -38,8 +38,8 @@ import AutosuggestView from '../choice-common/autosuggest-view';
 import ReceiverComponentWrapper from '../receiver-component/receiver-component-wrapper';
 import TextView from '../textview';
 import CheckboxView from './checkbox-view';
-import DropdownView from './dropdown-view';
 import RadioView from './radio-view';
+import SearchableDropdownView from './searchable-dropdown-view';
 import { IExtentionType } from '../../../util/help';
 
 export interface ChoiceProps {
@@ -258,7 +258,7 @@ export class Choice extends React.Component<ChoiceProps & ValidationProps, Choic
 
   renderDropdown = (options: Array<Options> | undefined): JSX.Element => {
     return (
-      <DropdownView
+      <SearchableDropdownView
         options={options}
         id={this.props.id}
         handleChange={this.handleChange}
@@ -269,7 +269,7 @@ export class Choice extends React.Component<ChoiceProps & ValidationProps, Choic
         {...this.props}
       >
         {this.props.children}
-      </DropdownView>
+      </SearchableDropdownView>
     );
   };
 

@@ -180,6 +180,14 @@ export interface Resources {
    */
   autosuggestNoSuggestions?: string;
   /**
+   * Søk...
+   */
+  searchableDropdownSearchPlaceholder?: string;
+  /**
+   * Fjern søk
+   */
+  searchableDropdownClearSearch?: string;
+  /**
    * Du har skrevet for mange tegn. Gjør teksten kortere.
    */
   stringOverMaxLengthError?: string;
